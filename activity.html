@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bank App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .balance {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bank App</h2>
+    <label for="amount">Enter Transaction Amount</label>
+    <input type="number" id="amount" value="0" />
+    <div>
+      <button onclick="credit()">Credit</button>
+      <button onclick="debit()">Debit</button>
+    </div>
+    <div class="balance" id="balance">Your Account Balance is : Rs.67</div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    let balance = 67;
+
+    function updateBalance() {
+      document.getElementById("balance").textContent = `Your Account Balance is : Rs.${balance}`;
+    }
+
+    function showError(message) {
+      document.getElementById("error").textContent = message;
+    }
+
+    function clearError() {
+      document.getElementById("error").textContent = "";
+    }
+
+    function credit() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (amount <= 0) {
+        showError("Please enter amount greater than 0");
+        return;
+      }
+      balance += amount;
+      updateBalance();
+      clearError();
+    }
+
+    function debit() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (amount <= 0) {
+        showError("Please enter amount greater than 0");
+        return;
+      }
+      if (amount > balance) {
+        showError("Insufficient balance");
+        return;
+      }
+      balance -= amount;
+      updateBalance();
+      clearError();
+    }
+  </script>
+</body>
+</html>
